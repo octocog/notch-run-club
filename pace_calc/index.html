@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pace Calc | Notch Run Club pace calculator in miles, kilometers and smoots</title>
+<meta name="description" content="Enter a goal time for a 5K, 10K, half marathon, marathon or any distance and get your pace and every split in miles, kilometers or smoots.">
+<link rel="canonical" href="https://notchrunclub.com/pace_calc/">
+<meta name="theme-color" content="#661C29">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Notch Run Club">
+<meta property="og:title" content="Pace Calc | Notch Run Club">
+<meta property="og:description" content="Goal time in, pace and splits out. Miles, kilometers or smoots, from the 5K to the marathon.">
+<meta property="og:url" content="https://notchrunclub.com/pace_calc/">
+<meta property="og:image" content="https://notchrunclub.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Notch Run Club race team outside the Notch tap room">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pace Calc | Notch Run Club">
+<meta name="twitter:description" content="Goal time in, pace and splits out. Miles, kilometers or smoots.">
+<meta name="twitter:image" content="https://notchrunclub.com/og.jpg">
+
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="icon" href="../icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Space+Mono:wght@400;700&display=swap">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebPage","@id":"https://notchrunclub.com/pace_calc/","url":"https://notchrunclub.com/pace_calc/",
+  "name":"Pace Calc | Notch Run Club",
+  "description":"Enter a goal time for a 5K, 10K, half marathon, marathon or any distance and get your pace and every split in miles, kilometers or smoots.",
+  "isPartOf":{"@type":"WebSite","name":"Notch Run Club","url":"https://notchrunclub.com/"},
+  "about":{"@type":"SportsClub","name":"Notch Run Club","url":"https://notchrunclub.com/"},
+  "primaryImageOfPage":"https://notchrunclub.com/og.jpg"},
+ {"@type":"BreadcrumbList","itemListElement":[
+  {"@type":"ListItem","position":1,"name":"Notch Run Club","item":"https://notchrunclub.com/"},
+  {"@type":"ListItem","position":2,"name":"Pace Calc","item":"https://notchrunclub.com/pace_calc/"}]}
+]}
+</script>
+
+<style>
+:root{
+  --maroon:#661C29; --maroon-dk:#4A121D;
+  --black:#141615; --white:#FFFFFF; --paper:#F6F4F2; --line:#E2DDDA; --grey:#6E6764;
+  --f-dis:"Anton","Haettenschweiler","Arial Narrow",sans-serif;
+  --f-body:"Public Sans","Helvetica Neue",Arial,sans-serif;
+  --f-num:"Space Mono",ui-monospace,Menlo,monospace;
+  --wrap:1200px; --pad:40px; --nav-h:92px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--black);font-family:var(--f-body);
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-num);font-size:1rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);margin:0}
+.eyebrow.on-dark{color:#E8B9C0}
+p{max-width:62ch}
+:focus-visible{outline:3px solid #E8B9C0;outline-offset:3px}
+.phero :focus-visible{outline-color:#fff}
+.skip{position:absolute;left:-9999px;top:0;z-index:999;background:var(--maroon);color:#fff;
+  padding:14px 20px;font-family:var(--f-num);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.skip:focus{left:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- nav (same as the home page) ---- */
+.nav{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+.nav .in{max-width:var(--wrap);margin:0 auto;padding:14px var(--pad);display:flex;
+  justify-content:space-between;align-items:center;gap:20px}
+.logo{height:62px;width:auto}
+.navlinks{display:flex;gap:26px;font-family:var(--f-num);font-size:.74rem;
+  letter-spacing:.16em;text-transform:uppercase}
+.navlinks a{color:var(--black);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.navlinks a:hover,.navlinks a:focus-visible,.navlinks a[aria-current]{border-bottom-color:var(--maroon)}
+.burger{display:none;background:none;border:1px solid var(--line);padding:11px 13px;cursor:pointer}
+.burger span{display:block;width:21px;height:2px;background:var(--black);margin:4px 0;transition:.22s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---- page header ---- */
+.phero{background:var(--maroon-dk);color:var(--white);position:relative;overflow:hidden}
+.phero::before{content:"";position:absolute;right:-70px;top:-60px;width:520px;height:430px;
+  background:url("../img/raccoon.webp") no-repeat center/contain;opacity:.09;pointer-events:none}
+.phero .wrap{position:relative;z-index:1;padding-top:64px;padding-bottom:54px}
+.phero h1{font-family:var(--f-dis);font-weight:400;font-size:clamp(50px,7.6vw,100px);line-height:.86;
+  text-transform:uppercase;margin:12px 0 0;letter-spacing:-.008em}
+.phero .sub{font-size:1.16rem;line-height:1.5;max-width:44ch;margin:22px 0 0;color:#F3E2E5}
+
+/* ---- sections ---- */
+section{padding:74px 0}
+[id]{scroll-margin-top:var(--nav-h)}
+.sec-h{font-family:var(--f-dis);font-weight:400;font-size:clamp(34px,5.4vw,62px);text-transform:uppercase;
+  margin:10px 0 24px;line-height:.9}
+.paperbg{background:var(--paper);border-top:1px solid var(--line)}
+
+/* ---- calculator ---- */
+.calc{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border:1px solid var(--line);margin-top:10px}
+.form{padding:34px 36px 36px;display:grid;gap:26px;align-content:start}
+.field label,.field legend{display:block;font-family:var(--f-num);font-size:.74rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--maroon);margin:0 0 9px;padding:0}
+fieldset.field{border:0;margin:0;padding:0;min-width:0}
+.field input[type=text],.field input[type=number],.field select{width:100%;font-family:var(--f-num);
+  font-size:1.15rem;font-weight:700;color:var(--black);background:var(--white);border:2px solid var(--black);
+  border-radius:0;padding:13px 14px;height:54px;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--black) 50%),linear-gradient(135deg,var(--black) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 23px,calc(100% - 15px) 23px;background-size:7px 7px;background-repeat:no-repeat;padding-right:42px}
+.field input:focus-visible,.field select:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.custom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.custom[hidden]{display:none}
+.hint{display:block;min-height:1.3em;margin-top:7px;font-size:.86rem;color:var(--grey)}
+.hint.err{color:#A3162B;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--black)}
+.seg label{margin:0;position:relative;cursor:pointer;color:var(--black)}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;text-align:center;padding:15px 6px;font-family:var(--f-num);font-size:.78rem;
+  font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-left:2px solid var(--black)}
+.seg label:first-child span{border-left:0}
+.seg input:checked + span{background:var(--maroon);color:var(--white)}
+.seg input:focus-visible + span{outline:3px solid #E8B9C0;outline-offset:-5px}
+
+.result{background:var(--maroon);color:var(--white);padding:34px 36px 36px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center}
+.result::before{content:"";position:absolute;right:-90px;bottom:-90px;width:380px;height:320px;
+  background:url("../img/raccoon.webp") no-repeat center/contain;opacity:.10;pointer-events:none}
+.result > *{position:relative}
+.result .lab{font-family:var(--f-num);font-size:.74rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:#E8B9C0;margin:0}
+.pace{font-family:var(--f-dis);font-size:clamp(84px,11vw,150px);line-height:.9;margin:10px 0 4px;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.per{font-family:var(--f-num);font-size:1rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.facts{list-style:none;margin:26px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.28);
+  font-family:var(--f-num);font-size:.84rem;color:#F3E2E5;display:grid;gap:5px;font-variant-numeric:tabular-nums}
+.facts b{color:var(--white)}
+
+.smoot-note{margin:26px 0 0;padding:18px 22px;border-left:4px solid var(--maroon);background:var(--paper);
+  font-size:.98rem;color:#3A3533;max-width:none}
+.smoot-note[hidden]{display:none}
+.smoot-note a{color:var(--maroon);font-weight:600}
+
+/* ---- splits ---- */
+.sub-h{font-family:var(--f-dis);font-weight:400;font-size:2.1rem;text-transform:uppercase;line-height:1;margin:56px 0 6px}
+.sub-note{margin:0 0 20px;color:var(--grey);font-size:.95rem}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.tiles li{border:1px solid var(--line);padding:11px 12px 12px;background:var(--white)}
+.tiles .k{display:block;font-family:var(--f-num);font-size:.68rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--maroon)}
+.tiles .t{display:block;font-family:var(--f-num);font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:3px}
+.tiles li.fin{background:var(--maroon);border-color:var(--maroon);color:var(--white)}
+.tiles li.fin .k{color:#E8B9C0}
+
+/* ---- chart ---- */
+.chart-scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);background:var(--white);margin-top:26px}
+.chart{min-width:100%;border-collapse:separate;border-spacing:0;font-family:var(--f-num);font-size:.8rem;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart th,.chart td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.chart thead th{position:sticky;top:0;z-index:2;background:var(--black);color:var(--white);font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;border-color:var(--black)}
+.chart tbody th{position:sticky;left:0;z-index:1;background:var(--paper);color:var(--maroon);font-weight:700;text-align:left}
+.chart thead th:first-child{left:0;z-index:3;text-align:left}
+.chart tbody tr:nth-child(even) td{background:#FBFAF9}
+.chart .fin{font-weight:700}
+.chart thead th.fin{background:var(--maroon);border-color:var(--maroon)}
+.chart td,.chart th{cursor:pointer}
+.chart tbody tr:nth-child(n).rsel td,.chart tbody tr:nth-child(n).rsel th,
+.chart tbody tr:nth-child(n) td.csel{background:#F3E2E5}
+.chart thead th.csel{background:var(--maroon);border-color:var(--maroon)}
+.chart tbody tr.rsel th{box-shadow:inset 4px 0 0 var(--maroon)}
+.chart tbody tr:nth-child(n) td.sel{background:#E8B9C0;font-weight:700;box-shadow:inset 0 0 0 2px var(--maroon)}
+.chart tr.goal td,.chart tr.goal th{background:var(--maroon)!important;color:var(--white);font-weight:700}
+.chart .tag{display:inline-block;margin-left:8px;padding:2px 6px;background:var(--white);color:var(--maroon);
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
+.chart tr.goal td.csel{background:var(--maroon-dk)!important}
+.chart tr.goal td.sel{box-shadow:inset 0 0 0 2px var(--white)}
+
+/* ---- footer ---- */
+footer{background:var(--black);color:#8E8785;padding:30px 0 40px;
+  font-family:var(--f-num);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+.flinks a{color:#CFC9C7;text-decoration:none}
+.flinks a:hover{color:#fff}
+
+/* ---- responsive ---- */
+@media (min-width:921px) and (max-width:1100px){
+  .navlinks{gap:16px;letter-spacing:.1em}
+}
+@media (max-width:920px){
+  :root{--pad:26px;--nav-h:84px}
+  .burger{display:block}
+  .navlinks{position:fixed;inset:var(--nav-h) 0 auto 0;background:var(--white);flex-direction:column;
+    gap:0;padding:8px 26px 22px;border-bottom:1px solid var(--line);transform:translateY(-130%);
+    transition:transform .3s ease;box-shadow:0 18px 30px rgba(0,0,0,.08)}
+  .navlinks.open{transform:translateY(0)}
+  .navlinks a{padding:15px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+  .navlinks a:last-child{border-bottom:0}
+  section{padding:56px 0}
+  .phero .wrap{padding-top:48px;padding-bottom:44px}
+  .logo{height:50px}
+  .phero::before{width:420px;height:350px;right:-70px}
+  .calc{grid-template-columns:1fr}
+  .result{order:-1}
+  .chart .tag{display:table;margin:4px 0 0}
+}
+@media (max-width:520px){
+  :root{--pad:20px}
+  .frow{flex-direction:column;gap:12px}
+  .form,.result{padding:26px 22px 28px}
+  .seg span{font-size:.7rem;letter-spacing:.06em;padding:15px 2px}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+  .sub-h{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav"><div class="in">
+  <a href="../" aria-label="Notch Run Club, home"><img class="logo" src="../img/logo.webp" width="640" height="320" alt="Notch Run Club"></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">
+    <span></span><span></span><span></span></button>
+  <div class="navlinks" id="navlinks">
+    <a href="../#team">Race Team</a><a href="../#social">Social Runs</a><a href="../#routes">Routes</a>
+    <a href="../#leadership">Leadership</a><a href="../team-history/">History</a><a href="./" aria-current="page">Pace Calc</a>
+    <a href="../#partners">Partners</a><a href="../#join">Join</a>
+  </div>
+</div></nav>
+
+<header class="phero"><div class="wrap">
+  <p class="eyebrow on-dark">Race day math</p>
+  <h1>Pace<br>Calc</h1>
+  <p class="sub">Pick a race, set a goal time, and get the pace and every split along the way.
+    Miles, kilometers or smoots.</p>
+</div></header>
+
+<main id="main">
+
+<section id="calculator"><div class="wrap">
+  <p class="eyebrow">Goal time in, pace out</p>
+  <h2 class="sec-h">Find Your Pace</h2>
+
+  <div class="calc">
+    <form class="form" id="form" onsubmit="return false" novalidate>
+      <div class="field">
+        <label for="dist">Distance</label>
+        <select id="dist">
+          <option value="5k">5K</option>
+          <option value="10k">10K</option>
+          <option value="half">Half marathon</option>
+          <option value="marathon" selected>Marathon</option>
+          <option value="custom">Custom distance</option>
+        </select>
+        <div class="custom" id="custom" hidden>
+          <div>
+            <label class="vh" for="cval">Custom distance</label>
+            <input id="cval" type="number" inputmode="decimal" min="0" step="any" value="15" autocomplete="off">
+          </div>
+          <div>
+            <label class="vh" for="cunit">Custom distance unit</label>
+            <select id="cunit">
+              <option value="mi">Miles</option>
+              <option value="km" selected>Kilometers</option>
+              <option value="ks">Kilosmoots</option>
+            </select>
+          </div>
+        </div>
+        <span class="hint" id="dhint" role="status"></span>
+      </div>
+
+      <div class="field">
+        <label for="goal">Goal time</label>
+        <input id="goal" type="text" value="4:00:00" inputmode="numeric" autocomplete="off" spellcheck="false"
+          aria-describedby="ghint">
+        <span class="hint" id="ghint" role="status">Hours, minutes and seconds, like 3:45:00 or 22:30</span>
+      </div>
+
+      <fieldset class="field">
+        <legend>Show pace in</legend>
+        <div class="seg">
+          <label><input type="radio" name="unit" value="mi" checked><span>Miles</span></label>
+          <label><input type="radio" name="unit" value="km"><span>Kilometers</span></label>
+          <label><input type="radio" name="unit" value="ks"><span>Smoots</span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <p class="lab">Required pace</p>
+      <div class="pace" id="pace">9:09</div>
+      <p class="per" id="per">per mile</p>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </div>
+
+  <p class="smoot-note" id="smoot-note" hidden>One smoot is 1.7018 meters, the height of Oliver R. Smoot, whose
+    MIT fraternity brothers used him to measure the Harvard Bridge in 1958. The bridge came out to
+    364.4 smoots plus one ear. Pace here is shown per kilosmoot, which is 1,000 smoots or about 1.06 miles.
+    <a href="https://en.wikipedia.org/wiki/Smoot" target="_blank" rel="noopener">Read the full story</a>.</p>
+
+  <h3 class="sub-h">Cumulative Splits</h3>
+  <p class="sub-note" id="splits-note"></p>
+  <ol class="tiles" id="tiles"></ol>
+  <noscript><p>The pace calculator needs JavaScript turned on in your browser.</p></noscript>
+</div></section>
+
+<div class="paperbg" id="chart"><div class="wrap"><section>
+  <p class="eyebrow">Every pace, every split</p>
+  <h2 class="sec-h">Full Pace Chart</h2>
+  <p id="chart-note"></p>
+  <div class="chart-scroll" id="chart-scroll" tabindex="0" role="region" aria-label="Full pace chart">
+    <table class="chart" id="chart-table"></table>
+  </div>
+</section></div></div>
+
+</main>
+
+<footer><div class="wrap"><div class="frow">
+  <span>Notch Run Club &middot; Est. 2012 &middot; Salem &amp; Boston MA</span>
+  <span class="flinks">
+    <a href="https://www.instagram.com/metersforliters/" target="_blank" rel="noopener">Instagram @metersforliters</a>
+    <a href="https://www.strava.com/clubs/notch" target="_blank" rel="noopener">Strava /clubs/notch</a>
+  </span>
+  <span><a href="https://octocog.com" target="_blank" rel="noopener">Designed and maintained by OctoCog Marketing &amp; Design</a></span>
+</div></div></footer>
+
+<script>
+(function () {
+  var burger = document.getElementById("burger");
+  var links  = document.getElementById("navlinks");
+  burger.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  links.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") {
+      links.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
+})();
+
+/* ---- pace calculator ---- */
+(function () {
+  // meters per unit. 1 smoot = 1.7018 m, so 1 kilosmoot = 1701.8 m
+  var M = { mi: 1609.344, km: 1000, ks: 1701.8 };
+  var UNIT = {
+    mi: { per: "per mile",      abbr: "mi", one: "Mile", plural: "miles",      lo: 300, hi: 900 },
+    km: { per: "per kilometer", abbr: "km", one: "Km",   plural: "kilometers", lo: 185, hi: 560 },
+    ks: { per: "per kilosmoot", abbr: "kS", one: "kS",   plural: "kilosmoots", lo: 315, hi: 950 }
+  };
+  var RACE = {
+    "5k":       { m: 5000,    name: "5K",            goal: "25:00"   },
+    "10k":      { m: 10000,   name: "10K",           goal: "50:00"   },
+    "half":     { m: 21097.5, name: "half marathon", goal: "1:50:00" },
+    "marathon": { m: 42195,   name: "marathon",      goal: "4:00:00" },
+    "custom":   { m: null,    name: "run",           goal: "1:30:00" }
+  };
+  var MAX_M = 161000; // just over 100 miles
+
+  var $ = function (id) { return document.getElementById(id); };
+  var distEl = $("dist"), customEl = $("custom"), cvalEl = $("cval"), cunitEl = $("cunit");
+  var goalEl = $("goal"), dhint = $("dhint"), ghint = $("ghint");
+  var paceEl = $("pace"), perEl = $("per"), factsEl = $("facts");
+  var tilesEl = $("tiles"), splitsNote = $("splits-note"), smootNote = $("smoot-note");
+  var chartNote = $("chart-note"), chartTable = $("chart-table"), chartScroll = $("chart-scroll");
+  var GOAL_HELP = ghint.textContent;
+  var lastDist = distEl.value;
+
+  function parseHMS(input) {
+    var t = String(input).trim();
+    if (!t) return null;
+    var parts = t.split(":");
+    if (parts.length > 3) return null;
+    for (var i = 0; i < parts.length; i++) if (!/^\d+$/.test(parts[i])) return null;
+    var n = parts.map(Number), h = 0, m = 0, s = 0;
+    if (n.length === 3) { h = n[0]; m = n[1]; s = n[2]; }
+    else if (n.length === 2) { m = n[0]; s = n[1]; }
+    else { m = n[0]; }
+    if (s >= 60 || (n.length === 3 && m >= 60)) return null;
+    return h * 3600 + m * 60 + s;
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function fmt(sec) {
+    var t = Math.max(0, Math.round(sec));
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return h > 0 ? h + ":" + pad(m) + ":" + pad(s) : m + ":" + pad(s);
+  }
+  function trim2(n) { return n.toFixed(2); }
+  function unit() { return document.querySelector('input[name="unit"]:checked').value; }
+
+  function meters() {
+    if (distEl.value !== "custom") return RACE[distEl.value].m;
+    var v = parseFloat(cvalEl.value);
+    if (!isFinite(v) || v <= 0) return null;
+    var m = v * M[cunitEl.value];
+    return m > MAX_M ? -1 : m;
+  }
+
+  // whole unit marks short of the finish, thinned out on long distances
+  function marks(total) {
+    var whole = Math.floor(total + 1e-6);
+    if (Math.abs(total - whole) < 0.005) whole -= 1;   // the last whole unit is the finish itself
+    var step = whole <= 50 ? 1 : whole <= 250 ? 5 : 10;
+    var out = [];
+    for (var k = step; k <= whole; k += step) out.push(k);
+    return { list: out, step: step };
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    var u = unit(), U = UNIT[u], m = meters(), goal = parseHMS(goalEl.value);
+    customEl.hidden = distEl.value !== "custom";
+    smootNote.hidden = u !== "ks";
+
+    var ok = true;
+    if (m === null) { dhint.textContent = "Enter a distance greater than zero."; dhint.className = "hint err"; ok = false; }
+    else if (m === -1) { dhint.textContent = "Enter a distance of 100 miles or less."; dhint.className = "hint err"; ok = false; }
+    else { dhint.textContent = ""; dhint.className = "hint"; }
+    if (goal === null || goal <= 0) { ghint.textContent = "Use hours, minutes and seconds, like 3:45:00 or 22:30."; ghint.className = "hint err"; ok = false; }
+    else { ghint.textContent = GOAL_HELP; ghint.className = "hint"; }
+    if (!ok) return;
+
+    var total = m / M[u];              // race distance in the chosen unit
+    var pace = goal / total;           // seconds per unit
+    var mk = marks(total);
+    var raceName = RACE[distEl.value].name;
+
+    paceEl.textContent = fmt(pace);
+    perEl.textContent = U.per;
+
+    factsEl.textContent = "";
+    [["mi", "miles"], ["km", "kilometers"], ["ks", "kilosmoots"]].forEach(function (p) {
+      var li = el("li");
+      var b = el("b", null, trim2(m / M[p[0]]));
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(" " + p[1] + (p[0] === u ? "" : "  at " + fmt(goal / (m / M[p[0]])) + " " + UNIT[p[0]].per)));
+      factsEl.appendChild(li);
+    });
+
+    // splits
+    tilesEl.textContent = "";
+    mk.list.forEach(function (k) {
+      var li = el("li");
+      li.appendChild(el("span", "k", U.one + " " + k));
+      li.appendChild(el("span", "t", fmt(pace * k)));
+      tilesEl.appendChild(li);
+    });
+    var fin = el("li", "fin");
+    fin.appendChild(el("span", "k", "Finish"));
+    fin.appendChild(el("span", "t", fmt(goal)));
+    tilesEl.appendChild(fin);
+    splitsNote.textContent = "Even splits for a " + fmt(goal) + " " + raceName + ", " +
+      (mk.step === 1 ? "at every " + (u === "km" ? "kilometer" : u === "mi" ? "mile" : "kilosmoot")
+                     : "every " + mk.step + " " + U.plural) + ".";
+
+    // chart
+    chartNote.textContent = "Each row is a pace " + U.per + " in 5 second steps. Each column is the clock time at that " +
+      (u === "km" ? "kilometer" : u === "mi" ? "mile" : "kilosmoot") + " of the " + raceName +
+      ". Your goal pace is highlighted. Scroll inside the chart to see the rest.";
+    var html = [];
+    html.push("<thead><tr><th scope='col'>Pace / " + U.abbr + "</th>");
+    mk.list.forEach(function (k) { html.push("<th scope='col'>" + k + "</th>"); });
+    html.push("<th scope='col' class='fin'>Finish</th></tr></thead><tbody>");
+    var nearest = Math.round(pace / 5) * 5;
+    for (var p = U.lo; p <= U.hi; p += 5) {
+      html.push("<tr" + (p === nearest ? " class='goal'" : "") + "><th scope='row'>" + fmt(p) +
+        (p === nearest ? " <span class='tag'>Your goal</span>" : "") + "</th>");
+      for (var i = 0; i < mk.list.length; i++) html.push("<td>" + fmt(p * mk.list[i]) + "</td>");
+      html.push("<td class='fin'>" + fmt(p * total) + "</td></tr>");
+    }
+    html.push("</tbody>");
+    chartTable.innerHTML = html.join("");
+    var row = chartTable.querySelector("tr.goal");
+    chartScroll.scrollTop = row ? Math.max(0, row.offsetTop - chartScroll.clientHeight / 2) : 0;
+    chartScroll.scrollLeft = 0;
+
+    // keep the setup in the address bar so a plan can be shared
+    try {
+      var q = new URLSearchParams();
+      q.set("d", distEl.value);
+      if (distEl.value === "custom") { q.set("c", cvalEl.value); q.set("cu", cunitEl.value); }
+      q.set("t", goalEl.value.trim());
+      q.set("u", u);
+      history.replaceState(null, "", "?" + q.toString().replace(/%3A/g, ":"));
+    } catch (e) {}
+  }
+
+  // read a shared setup from the address bar
+  try {
+    var q = new URLSearchParams(location.search);
+    if (RACE[q.get("d")]) distEl.value = q.get("d");
+    if (q.get("c") && parseFloat(q.get("c")) > 0) cvalEl.value = parseFloat(q.get("c"));
+    if (M[q.get("cu")]) cunitEl.value = q.get("cu");
+    if (q.get("t") && parseHMS(q.get("t")) > 0) goalEl.value = q.get("t");
+    else if (q.get("d") && RACE[q.get("d")]) goalEl.value = RACE[q.get("d")].goal;
+    if (M[q.get("u")]) document.querySelector('input[name="unit"][value="' + q.get("u") + '"]').checked = true;
+    lastDist = distEl.value;
+  } catch (e) {}
+
+  // tap a chart cell to light up its row and column; tap it again to clear
+  chartTable.addEventListener("click", function (e) {
+    var cell = e.target.closest("td,th");
+    if (!cell) return;
+    var again = cell.classList.contains("picked");
+    Array.prototype.forEach.call(chartTable.querySelectorAll(".rsel,.csel,.sel,.picked"), function (n) {
+      n.classList.remove("rsel", "csel", "sel", "picked");
+    });
+    if (again) return;
+    cell.classList.add("picked");
+    var row = cell.parentNode, col = cell.cellIndex, inBody = row.parentNode.tagName === "TBODY";
+    if (inBody) row.classList.add("rsel");
+    if (col > 0) {
+      Array.prototype.forEach.call(chartTable.rows, function (r) { r.cells[col].classList.add("csel"); });
+      if (inBody) cell.classList.add("sel");
+    }
+  });
+
+  distEl.addEventListener("change", function () {
+    // swap in a sensible goal for the new race unless the runner typed their own
+    if (goalEl.value.trim() === RACE[lastDist].goal) goalEl.value = RACE[distEl.value].goal;
+    lastDist = distEl.value;
+    render();
+  });
+  [cvalEl, goalEl].forEach(function (e) { e.addEventListener("input", render); });
+  cunitEl.addEventListener("change", render);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="unit"]'), function (r) {
+    r.addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
