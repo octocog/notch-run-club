@@ -283,7 +283,7 @@ footer{background:var(--black);color:#8E8785;padding:30px 0 40px;
         <label for="goal">Goal time</label>
         <input id="goal" type="text" value="4:00:00" inputmode="numeric" autocomplete="off" spellcheck="false"
           aria-describedby="ghint">
-        <span class="hint" id="ghint" role="status">Hours, minutes and seconds, like 3:45:00 or 22:30</span>
+        <span class="hint" id="ghint" role="status">Just type the digits. 34500 becomes 3:45:00 and 2230 becomes 22:30.</span>
       </div>
 
       <fieldset class="field">
@@ -434,7 +434,8 @@ footer{background:var(--black);color:#8E8785;padding:30px 0 40px;
     if (m === null) { dhint.textContent = "Enter a distance greater than zero."; dhint.className = "hint err"; ok = false; }
     else if (m === -1) { dhint.textContent = "Enter a distance of 100 miles or less."; dhint.className = "hint err"; ok = false; }
     else { dhint.textContent = ""; dhint.className = "hint"; }
-    if (goal === null || goal <= 0) { ghint.textContent = "Use hours, minutes and seconds, like 3:45:00 or 22:30."; ghint.className = "hint err"; ok = false; }
+    if (!goalEl.value.trim()) { ghint.textContent = GOAL_HELP; ghint.className = "hint"; ok = false; }
+    else if (goal === null || goal <= 0) { ghint.textContent = "Minutes and seconds each need to be under 60, like 3:45:00 or 22:30."; ghint.className = "hint err"; ok = false; }
     else { ghint.textContent = GOAL_HELP; ghint.className = "hint"; }
     if (!ok) return;
 
@@ -539,7 +540,29 @@ footer{background:var(--black);color:#8E8785;padding:30px 0 40px;
     lastDist = distEl.value;
     render();
   });
-  [cvalEl, goalEl].forEach(function (e) { e.addEventListener("input", render); });
+  // goal time fills from the right as digits are typed, so no colon key is needed:
+  // 2230 becomes 22:30 and 34500 becomes 3:45:00
+  function clock(digits) {
+    var d = digits.replace(/\D/g, "").replace(/^0+/, "").slice(0, 6);
+    if (!d) return "";
+    while (d.length < 3) d = "0" + d;
+    var out = d.slice(-2);
+    d = d.slice(0, -2);
+    out = d.slice(-2) + ":" + out;
+    d = d.slice(0, -2);
+    return d ? d + ":" + out : out;
+  }
+  goalEl.addEventListener("input", function () {
+    var v = goalEl.value, caret = goalEl.selectionStart == null ? v.length : goalEl.selectionStart;
+    var after = v.slice(caret).replace(/\D/g, "").length;   // digits to the right of the caret
+    var f = clock(v);
+    goalEl.value = f;
+    var pos = f.length;
+    for (var n = 0; pos > 0 && n < after; pos--) if (/\d/.test(f.charAt(pos - 1))) n++;
+    try { goalEl.setSelectionRange(pos, pos); } catch (e) {}
+    render();
+  });
+  cvalEl.addEventListener("input", render);
   cunitEl.addEventListener("change", render);
   Array.prototype.forEach.call(document.querySelectorAll('input[name="unit"]'), function (r) {
     r.addEventListener("change", render);
