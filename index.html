@@ -217,11 +217,21 @@ section{padding:74px 0}
   border:1px solid var(--line);margin-top:30px}
 .pt{background:var(--white);padding:34px 28px 24px;display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;gap:22px;min-height:186px}
-.pt img{width:auto;max-width:80%;max-height:66px;object-fit:contain;opacity:.88;margin:auto 0}
+.pt a{display:flex;justify-content:center;align-items:center;width:100%;margin:auto 0}
+.pt img{width:auto;max-width:80%;max-height:66px;object-fit:contain;opacity:.88;margin:auto 0;transition:opacity .15s}
+.pt a:hover img,.pt a:focus-visible img{opacity:1}
 .pt img.l-notch{max-height:54px} .pt img.l-saul{max-height:58px} .pt img.l-wcwt{max-height:60px}
-.pt img.l-nb{max-height:74px} .pt img.l-octo{max-height:84px} .pt img.l-128{max-height:92px;max-width:92%}
+.pt img.l-nb{max-height:74px} .pt img.l-octo{max-height:84px} .pt img.l-128{max-height:92px;max-width:92%} .pt img.l-ee{max-height:88px}
 .pt .role{font-family:var(--f-num);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--grey);text-align:center;line-height:1.5}
+
+@media (min-width:761px){
+  .partners:has(.pt:last-child:nth-child(3n+1))::after{content:"";background:var(--white);grid-column:span 2}
+  .partners:has(.pt:last-child:nth-child(3n+2))::after{content:"";background:var(--white)}
+}
+@media (min-width:521px) and (max-width:760px){
+  .partners:has(.pt:last-child:nth-child(odd))::after{content:"";background:var(--white)}
+}
 
 /* ---- email signup ---- */
 .signup{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
@@ -609,12 +619,13 @@ body.locked{overflow:hidden}
     support does more than fund a run club. It strengthens the neighborhoods we live in and
     celebrates the people who show up week after week.</p>
   <div class="partners">
-    <div class="pt"><img class="l-notch" src="img/partners/notch-brewing.webp" width="560" height="222" loading="lazy" alt="Notch Brewing"><p class="role">Official Beer Partner</p></div>
-    <div class="pt"><img class="l-nb" src="img/partners/new-balance.webp" width="471" height="260" loading="lazy" alt="New Balance"><p class="role">Footwear &amp; Apparel</p></div>
-    <div class="pt"><img class="l-saul" src="img/partners/saulnier.webp" width="560" height="178" loading="lazy" alt="Saulnier Floors"><p class="role">Official Flooring</p></div>
-    <div class="pt"><img class="l-wcwt" src="img/partners/wcwt.webp" width="700" height="197" loading="lazy" alt="Witch City Walking Tours"><p class="role">Historical Tours</p></div>
-    <div class="pt"><img class="l-octo" src="img/partners/octocog.webp" width="498" height="260" loading="lazy" alt="OctoCog Marketing &amp; Design"><p class="role">Design Partner</p></div>
-    <div class="pt"><img class="l-128" src="img/partners/128-plumbing.webp" width="439" height="260" loading="lazy" alt="128 Plumbing"><p class="role">Plumbing, Heating, Cooling &amp; Electrical</p></div>
+    <div class="pt"><a href="https://www.notchbrewing.com/" target="_blank" rel="noopener"><img class="l-notch" src="img/partners/notch-brewing.webp" width="560" height="222" loading="lazy" alt="Notch Brewing"></a><p class="role">Official Beer Partner</p></div>
+    <div class="pt"><a href="https://www.newbalance.com/" target="_blank" rel="noopener"><img class="l-nb" src="img/partners/new-balance.webp" width="471" height="260" loading="lazy" alt="New Balance"></a><p class="role">Footwear &amp; Apparel</p></div>
+    <div class="pt"><a href="https://www.saulnierfloors.com/" target="_blank" rel="noopener"><img class="l-saul" src="img/partners/saulnier.webp" width="560" height="178" loading="lazy" alt="Saulnier Floors"></a><p class="role">Official Flooring</p></div>
+    <div class="pt"><a href="https://witchcitywalkingtours.com/" target="_blank" rel="noopener"><img class="l-wcwt" src="img/partners/wcwt.webp" width="700" height="197" loading="lazy" alt="Witch City Walking Tours"></a><p class="role">Historical Tours</p></div>
+    <div class="pt"><a href="https://octocog.com/" target="_blank" rel="noopener"><img class="l-octo" src="img/partners/octocog.webp" width="498" height="260" loading="lazy" alt="OctoCog Marketing &amp; Design"></a><p class="role">Design Partner</p></div>
+    <div class="pt"><a href="https://www.128plumbing.com/" target="_blank" rel="noopener"><img class="l-128" src="img/partners/128-plumbing.webp" width="439" height="260" loading="lazy" alt="128 Plumbing"></a><p class="role">Plumbing, Heating, Cooling &amp; Electrical</p></div>
+    <div class="pt"><a href="https://www.everydayendurancelab.com/" target="_blank" rel="noopener"><img class="l-ee" src="img/partners/everyday-endurance.webp" width="466" height="260" loading="lazy" alt="Everyday Endurance"></a><p class="role">Lactate Testing Partner</p></div>
   </div>
 </section></div></div>
 
